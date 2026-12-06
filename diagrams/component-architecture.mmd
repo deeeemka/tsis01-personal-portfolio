@@ -1,0 +1,24 @@
+flowchart TB
+    Visitor([Visitor Browser<br/>Desktop / Mobile])
+
+    subgraph InfinityFree["InfinityFree Static Hosting (HTTPS / htdocs)"]
+        HTML["<<Component>><br/>index.html<br/>Semantic HTML5 & ARIA Landmarks"]
+        CSS["<<Component>><br/>styles.css<br/>Custom Animations, Focus Rings & Responsive Rules"]
+        JS["<<Component>><br/>app.js<br/>i18n Engine, Mobile Menu & Form Validator"]
+        TRANS["<<Data Module>><br/>translations.js<br/>KZ (kk), RU (ru), EN (en) Dictionaries"]
+        IMG["<<Asset>><br/>assets/profile.jpg<br/>EXIF-Stripped Portrait (<120 KB)"]
+    end
+
+    subgraph External["External Dependencies & Outbound Links"]
+        TW["<<External CDN>><br/>Tailwind CSS Play CDN<br/>(MIT License)"]
+        GH["<<External Link>><br/>github.com/deeeemka<br/>(rel='noopener noreferrer')"]
+    end
+
+    Visitor -->|HTTPS GET| HTML
+    HTML -->|Loads Styles| CSS
+    HTML -->|Loads Framework| TW
+    HTML -->|Loads Script| JS
+    HTML -->|Displays Image| IMG
+    JS -->|Reads Translations| TRANS
+    JS -->|Mutates DOM & lang attr| HTML
+    HTML -->|Opens Public Profile| GH
