@@ -27,7 +27,7 @@ window.TRANSLATIONS = {
     "hero.intro": "I'm an Information Systems student at KBTU in Almaty. I focus on full-stack web development: I build web applications with Angular and Django REST Framework and take part in team projects on GitHub.",
     "hero.cta.projects": "View projects",
     "hero.cta.contact": "Get in touch",
-    "hero.imgAlt": "Portrait of Dinmukhamed",
+    "hero.photoAlt": "Portrait of Dinmukhamed",
 
     "education.title": "Education",
     "education.subtitle": "Where I study and where I studied.",
@@ -151,7 +151,7 @@ window.TRANSLATIONS = {
     "hero.intro": "Студент направления «Информационные системы» в KBTU (Алматы). Занимаюсь full-stack веб-разработкой: создаю веб-приложения на Angular и Django REST Framework и участвую в командных проектах на GitHub.",
     "hero.cta.projects": "Смотреть проекты",
     "hero.cta.contact": "Связаться",
-    "hero.imgAlt": "Портрет Dinmukhamed",
+    "hero.photoAlt": "Портрет Dinmukhamed",
 
     "education.title": "Образование",
     "education.subtitle": "Где я учусь и где учился.",
@@ -275,7 +275,7 @@ window.TRANSLATIONS = {
     "hero.intro": "Мен Алматыдағы KBTU-де «Ақпараттық жүйелер» мамандығында оқитын студентпін. Full-stack веб-әзірлеумен айналысамын: Angular және Django REST Framework көмегімен веб-қосымшалар жасаймын және GitHub-тағы топтық жобаларға қатысамын.",
     "hero.cta.projects": "Жобаларды көру",
     "hero.cta.contact": "Маған жазу",
-    "hero.imgAlt": "Dinmukhamed портреті",
+    "hero.photoAlt": "Dinmukhamed портреті",
 
     "education.title": "Білім",
     "education.subtitle": "Қайда оқып жатырмын және қайда оқыдым.",

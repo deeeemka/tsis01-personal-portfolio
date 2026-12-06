@@ -11,10 +11,12 @@
 
   var state = {
     lang: 'en',
+    // Per-field validation message keys (e.g. 'err.nameRequired'), or null when valid.
     errors: { name: null, email: null, message: null },
-    statusKey: null,
-    statusKind: null
+    // Form banner state: 'idle' | 'error' | 'success'. Re-rendered on every language change.
+    formState: 'idle'
   };
+  var STATUS_KEYS = { error: 'form.status.fix', success: 'form.status.ok' };
 
   /* ---------- helpers ---------- */
   function qs(sel, root) { return (root || document).querySelector(sel); }
@@ -22,10 +24,7 @@
 
   function t(key) {
     var current = DICT[state.lang];
-    if (current && Object.prototype.hasOwnProperty.call(current, key)) { return current[key]; }
-    var fallback = DICT.en;
-    if (fallback && Object.prototype.hasOwnProperty.call(fallback, key)) { return fallback[key]; }
-    return '';
+    return (current && Object.prototype.hasOwnProperty.call(current, key)) ? current[key] : '';
   }
 
   function storageGet() {
@@ -230,15 +229,10 @@
     });
     var status = qs('#form-status');
     if (status) {
-      status.textContent = state.statusKey ? t(state.statusKey) : '';
-      status.classList.toggle('is-error', state.statusKind === 'error');
-      status.classList.toggle('is-ok', state.statusKind === 'ok');
+      status.textContent = STATUS_KEYS[state.formState] ? t(STATUS_KEYS[state.formState]) : '';
+      status.classList.toggle('is-error', state.formState === 'error');
+      status.classList.toggle('is-ok', state.formState === 'success');
     }
-  }
-
-  function setStatus(key, kind) {
-    state.statusKey = key;
-    state.statusKind = kind;
   }
 
   function hidePreview() {
@@ -287,14 +281,14 @@
       });
 
       if (firstInvalid) {
-        setStatus('form.status.fix', 'error');
+        state.formState = 'error';
         hidePreview();
         renderFormMessages();
         fieldEl(firstInvalid).focus();
         return;
       }
 
-      setStatus('form.status.ok', 'ok');
+      state.formState = 'success';
       renderFormMessages();
       showPreview(values);
     });
@@ -303,7 +297,7 @@
     if (editBtn) {
       editBtn.addEventListener('click', function () {
         hidePreview();
-        setStatus(null, null);
+        state.formState = 'idle';
         renderFormMessages();
         fieldEl('name').focus();
       });
@@ -315,7 +309,7 @@
         form.reset();
         FIELDS.forEach(function (name) { state.errors[name] = null; });
         hidePreview();
-        setStatus(null, null);
+        state.formState = 'idle';
         renderFormMessages();
         fieldEl('name').focus();
       });
